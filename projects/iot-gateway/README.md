@@ -17,4 +17,4 @@ The project connects IoT communication with a Python Gateway and uses a Telegram
 - Telegram Bot
 
 ## Project Status
-Completed
+This project is not Completed yet 😓When it is then I will upload it 
