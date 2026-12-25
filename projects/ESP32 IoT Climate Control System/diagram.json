@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "author": "Ibrahim Mehdiyev",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -57.6, "left": 120.04, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -76.5,
+      "left": -149.4,
+      "attrs": { "temperature": "25" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 214.4,
+      "left": -143.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 15.6,
+      "left": 243.8,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 111.6,
+      "left": 243.8,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 32.75,
+      "left": 288,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 147.95,
+      "left": 288,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 173, "left": 124.8, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo1", "top": 36.4, "left": 336, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:3V3", "green", [ "v76.8", "h153.6", "v-19.2" ] ],
+    [ "dht1:SDA", "esp:15", "green", [ "v67.2", "h163.3", "v-86.4" ] ],
+    [ "dht1:GND", "esp:GND.1", "green", [ "v57.6", "h182.4", "v-9.6" ] ],
+    [ "ldr1:VCC", "esp:3V3", "orange", [ "h38.4", "v-230.4" ] ],
+    [ "ldr1:GND", "esp:GND.2", "orange", [ "h259.2", "v-230.8" ] ],
+    [ "ldr1:AO", "esp:34", "orange", [ "h67.2", "v-259.9" ] ],
+    [ "led1:A", "r1:2", "cyan", [ "v0" ] ],
+    [ "r1:1", "esp:2", "cyan", [ "v0" ] ],
+    [ "led1:C", "esp:GND.2", "cyan", [ "v0" ] ],
+    [ "led2:A", "r2:2", "magenta", [ "v0" ] ],
+    [ "r2:1", "esp:4", "magenta", [ "v0" ] ],
+    [ "led2:C", "esp:GND.3", "magenta", [ "v9.6", "h-114.8", "v-115.2" ] ],
+    [ "relay1:VCC", "esp:5V", "red", [ "h0" ] ],
+    [ "relay1:GND", "esp:GND.1", "red", [ "h-9.6", "v-106" ] ],
+    [ "relay1:IN", "esp:18", "red", [ "h-19.2", "v-0.2" ] ],
+    [
+      "esp:5V",
+      "servo1:V+",
+      "white",
+      [ "h-38.25", "v153.6", "h249.6", "v0", "h-19.2", "v-28.8" ]
+    ],
+    [ "servo1:GND", "esp:GND.3", "black", [ "h-38.4", "v-19.2" ] ],
+    [ "servo1:PWM", "esp:19", "white", [ "h-96", "v-67" ] ]
+  ],
+  "dependencies": {}
+}
