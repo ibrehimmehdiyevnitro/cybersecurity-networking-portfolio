@@ -1,0 +1,25 @@
+# IPv4 Subnetting Lab
+
+**Author:** Ibrahim Mehdiyev · Lab 09-01
+
+## Task
+
+| Given | Value |
+|---|---|
+| Host IP address | 128.107.0.55 |
+| Original subnet mask | 255.255.0.0 (/16) |
+| New subnet mask | 255.255.255.0 (/24) |
+
+## Results
+
+| Item | Calculation | Answer |
+|---|---|---|
+| Subnet bits | 24 − 16 | **8** |
+| Subnets created | 2⁸ | **256** |
+| Host bits per subnet | 32 − 24 | **8** |
+| Hosts per subnet | 2⁸ − 2 | **254** |
+| Network address | 128.107.0.55 AND 255.255.255.0 | **128.107.0.0** |
+| First host | network + 1 | **128.107.0.1** |
+| Last host | broadcast − 1 | **128.107.0.254** |
+| Broadcast address | next network − 1 | **128.107.0.255** |
+
